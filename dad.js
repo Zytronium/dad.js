@@ -10,7 +10,11 @@ const HOURS_PER_DAY = 24;
 
 // list of store items dad may find at the store, none of which are milk
 const STORE_ITEMS = [
-  "cookie dough", "milk"
+  "cookie dough", "book", "bacon", "batteries", "fruit", "a new life",
+  "a new family", "cheese", "very large cow", "expired eggs", "dog toy",
+  "nuclear missile", "another toy", "chocolate", "orange juice", "iPhone",
+  "gift cards", "a krabby patty from the Rusty Krab", "computer errors",
+  "almond milk"
 ];
 
 let time = 1;
@@ -110,6 +114,31 @@ function pluralize(count, word) {
   return count === 1 ? `${count} ${word}` : `${count} ${word}s`;
 }
 
+function timeElapsedShort(t) {
+  t = Number(t) || 0; // coerce, treat non-number as 0
+
+  if (t === 0) return '0 hours';
+
+  let years = Math.floor(t / HOURS_PER_YEAR);
+  t = t % HOURS_PER_YEAR;
+  if (years > 0) return pluralize(years, 'year');
+
+  let months = Math.floor(t / HOURS_PER_MONTH);
+  t = t % HOURS_PER_MONTH;
+  if (months > 0) return pluralize(months, 'month');
+
+  let weeks = Math.floor(t / HOURS_PER_WEEK);
+  t = t % HOURS_PER_WEEK;
+  if (weeks > 0) return pluralize(weeks, 'week');
+
+  let days = Math.floor(t / HOURS_PER_DAY);
+  t = t % HOURS_PER_DAY;
+  if (days > 0) return pluralize(days, 'day');
+
+  // remaining hours (already an integer if input was integer)
+  return pluralize(Math.floor(t), 'hour');
+}
+
 // Function to be returned if dad finds the milk
 async function home() {
   console.log("Dad has left the store and is returning home with the milk.");
@@ -120,10 +149,10 @@ async function home() {
   await sleep(3000);
   console.log("You: \"What? DAD!? \"");
   await sleep(1000);
-  console.log(`You: \"IT'S BEEN ${getTimeElapsed(time).toUpperCase()}!\"`);
+  console.log(`You: \"IT'S BEEN ${timeElapsedShort(time).toUpperCase()}!\"`);
   await sleep(3000);
 
-  console.log("\n T H E ‎ ‎ ‎ E N D ");
+  console.log("\n T H E ​ ​ ​ E N D ");
   await sleep(12000);
 
   return "milk"; // The milk is expired and should be returned to the store.
@@ -147,7 +176,7 @@ async function dad() {
 
     // If the item is milk, print it and exit
     if (randItem === "milk") {
-      return home()
+      return home();
     }
   }
 }
@@ -164,5 +193,6 @@ async function dad() {
   await sleep(1000);
   console.log("Dad will come back when he has found the milk.")
   await sleep(2000);
+
   await dad();
 })();
