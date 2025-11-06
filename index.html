@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+      body {
+          font-family: 'Fira Code', monospace;
+      }
+
+      #terminal-output {
+          overflow-y: auto;
+          scrollbar-width: thin;
+          scrollbar-color: #4ade80 #1a1a1a;
+      }
+
+      #terminal-output::-webkit-scrollbar {
+          width: 8px;
+      }
+
+      #terminal-output::-webkit-scrollbar-track {
+          background: #1a1a1a;
+      }
+
+      #terminal-output::-webkit-scrollbar-thumb {
+          background: #68f39b;
+          border-radius: 4px;
+      }
+
+      .terminal-line {
+          line-height: 1.5;
+      }
+  </style>
+</head>
+<body class="bg-gray-900 text-green-400 p-4">
+<div class="max-w-5xl mx-auto">
+  <!-- Terminal Window -->
+  <div class="bg-gray-950 border border-gray-700 rounded-lg shadow-2xl overflow-hidden">
+    <!-- Terminal Header -->
+    <div class="bg-gray-800 px-4 py-2 flex items-center justify-between border-b border-gray-700">
+      <div class="flex items-center gap-2">
+        <div class="flex gap-1.5">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        </div>
+        <span class="ml-4 text-gray-400 text-sm">dad.js - web terminal</span>
+      </div>
+    </div>
+
+    <!-- Terminal Body -->
+    <div id="terminal-output" class="p-4 min-h-96 max-h-[90vh] overflow-y-auto bg-black">
+      <div class="terminal-line">LittleJimmy@Ubuntu:~ $ ./dad.exe</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="dad.js"></script>
+</body>
+</html>
