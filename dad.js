@@ -10,11 +10,7 @@ const HOURS_PER_DAY = 24;
 
 // list of store items dad may find at the store, none of which are milk
 const STORE_ITEMS = [
-  "cookie dough", "book", "bacon", "batteries", "fruit", "a new life",
-  "a new family", "cheese", "very large cow", "expired eggs", "dog toy",
-  "nuclear missile", "another toy", "chocolate", "orange juice", "iPhone",
-  "gift cards", "a krabby patty from the Rusty Krab", "computer errors",
-  "almond milk"
+  "cookie dough", "milk"
 ];
 
 let time = 1;
@@ -81,9 +77,7 @@ async function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function getTimeElapsed() {
-  let t = time; // Use a local copy instead of modifying the global
-
+function getTimeElapsed(t) {
   if (t === 0) {
     return "0 hours";
   }
@@ -116,12 +110,45 @@ function pluralize(count, word) {
   return count === 1 ? `${count} ${word}` : `${count} ${word}s`;
 }
 
+// Function to be returned if dad finds the milk
+async function home() {
+  console.log("Dad has left the store and is returning home with the milk.");
+  await sleep(3000);
+  console.log("Dad: \"I'm home! I finally found the milk!\"");
+  await sleep(2000);
+  console.log("You: \". . .\"");
+  await sleep(3000);
+  console.log("You: \"What? DAD!? \"");
+  await sleep(1000);
+  console.log(`You: \"IT'S BEEN ${getTimeElapsed(time).toUpperCase()}!\"`);
+  await sleep(3000);
+
+  console.log("\n T H E ‎ ‎ ‎ E N D ");
+  await sleep(12000);
+
+  return "milk"; // The milk is expired and should be returned to the store.
+                 // Would you like to simulate again and see if the milk isn't
+                 // expired next time? Press F5 to restart.
+}
+
 
 async function dad() {
   while (true) {
-    console.log(`Dad is searching for the milk... (time elapsed: ${getTimeElapsed()})`);
-    await sleep(2000);
+    console.log(`Dad is searching for the milk... (time elapsed: ${getTimeElapsed(time)})`);
+
+    // Increment time tracker
     time ++;
+
+    // Sleep for 2 seconds
+    await sleep(2000);
+
+    // Pick a random store item
+    const randItem = STORE_ITEMS[Math.floor(Math.random() * STORE_ITEMS.length)];
+
+    // If the item is milk, print it and exit
+    if (randItem === "milk") {
+      return home()
+    }
   }
 }
 
